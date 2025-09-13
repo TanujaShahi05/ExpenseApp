@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Personal Expense Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>💰 Personal Expense Predictor</h1>
+
+        <form action="/predict" method="POST">
+            <input type="number" name="food" placeholder="Food Expense" required>
+            <input type="number" name="rent" placeholder="Rent Expense" required>
+            <input type="number" name="shopping" placeholder="Shopping Expense" required>
+            <input type="number" name="transport" placeholder="Transport Expense" required>
+            <button type="submit">Predict Total Expense</button>
+        </form>
+
+        {% if predicted_expense %}
+            <div class="result">
+                <h2>💰 Predicted Total Expense: {{ predicted_expense }}</h2>
+                <img src="{{ url_for('static', filename='expense_plot.png') }}" alt="Expense Plot">
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
